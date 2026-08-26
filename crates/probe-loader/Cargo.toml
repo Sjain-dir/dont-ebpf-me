@@ -1,0 +1,15 @@
+[package]
+name = "probe-loader"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Default features vendor libbpf but link system libelf/zlib via pkg-config.
+# Don't add features = ["vendored"] — it also vendors elfutils, which needs
+# autoconf/automake/libtool that aren't installed here.
+libbpf-rs = { version = "0.27" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+
+[build-dependencies]
+libbpf-cargo = "0.27"

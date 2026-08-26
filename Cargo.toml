@@ -3,4 +3,17 @@ name = "dont-ebpf-me"
 version = "0.1.0"
 edition = "2024"
 
+[workspace]
+members = ["crates/probe-loader"]
+
 [dependencies]
+object = "0.36"  # symbol resolution — src/symbols.rs
+libc = "0.2"     # sched_setaffinity — src/detect_timing.rs
+clap = { version = "4", features = ["derive"] }
+
+# Kept unstripped so the attacker crate can find process_trade_batch by name.
+[profile.release]
+debug = 1
+strip = false
+lto = false
+codegen-units = 1
