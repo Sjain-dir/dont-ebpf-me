@@ -3,8 +3,10 @@
 pub mod target;
 
 pub mod arch;
+pub mod detect_artifacts;
 pub mod detect_opcode;
 pub mod maps;
+pub mod procfs;
 pub mod symbols;
 
 // x86_64's rdtscp counterpart isn't implemented.
